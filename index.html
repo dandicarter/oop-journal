@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Galaxy OOP Journal - Dandi Carter</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Segoe UI,sans-serif;
+color:white;
+background:radial-gradient(circle at 20% 20%,#2b1055,#000);
+overflow-x:hidden;
+}
+
+/* stars */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:moveStars 60s linear infinite;
+z-index:-1;
+opacity:0.6;
+}
+
+@keyframes moveStars{
+from{background-position:0 0}
+to{background-position:1000px 1000px}
+}
+
+/* header */
+
+header{
+text-align:center;
+padding:50px 20px;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+box-shadow:0 0 40px rgba(0,0,0,0.7);
+}
+
+header h1{
+margin:0;
+font-size:40px;
+}
+
+/* layout */
+
+.container{
+display:flex;
+max-width:1300px;
+margin:auto;
+}
+
+/* sidebar */
+
+nav{
+width:260px;
+padding:25px;
+background:rgba(0,0,0,0.65);
+backdrop-filter:blur(8px);
+min-height:100vh;
+position:sticky;
+top:0;
+}
+
+nav h3{
+color:#8be9fd;
+}
+
+nav a{
+display:block;
+margin:10px 0;
+text-decoration:none;
+color:white;
+}
+
+nav a:hover{
+color:#8be9fd;
+}
+
+/* main */
+
+main{
+flex:1;
+padding:40px;
+}
+
+section{
+background:rgba(0,0,0,0.55);
+padding:30px;
+margin-bottom:35px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.6);
+}
+
+section h2{
+color:#8be9fd;
+}
+
+/* code */
+
+pre{
+background:#0d0d0d;
+padding:18px;
+border-radius:10px;
+overflow-x:auto;
+color:#00ff9c;
+}
+
+/* buttons */
+
+.btn-group{
+margin-top:10px;
+}
+
+button{
+background:linear-gradient(45deg,#6a11cb,#2575fc);
+border:none;
+color:white;
+padding:8px 16px;
+border-radius:20px;
+cursor:pointer;
+margin-right:10px;
+}
+
+/* footer */
+
+footer{
+text-align:center;
+padding:30px;
+opacity:0.6;
+}
+
+/* mobile */
+
+@media(max-width:900px){
+
+.container{
+flex-direction:column;
+}
+
+nav{
+width:100%;
+min-height:auto;
+}
+
+main{
+padding:20px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<header>
+
+<h1>Galaxy OOP Journal</h1>
+<p>Dandi Carter • 221410115</p>
+
+</header>
+
+<div class="container">
+
+<nav>
+
+<h3>Navigation</h3>
+
+<a href="#oop">1 Pengertian OOP</a> <a href="#konsep">2 Konsep Dasar</a> <a href="#car">3 Class Car</a> <a href="#object">4 Object Instantiation</a> <a href="#constructor">5 Constructor</a> <a href="#mahasiswa">6 Practice Mahasiswa</a> <a href="#encapsulation">7 Encapsulation</a> <a href="#this">8 This Keyword</a> <a href="#product">9 Product Class</a> <a href="#kesimpulan">10 Kesimpulan</a>
+
+</nav>
+
+<main>
+
+<section id="oop">
+
+<h2>1 Pengertian OOP</h2>
+
+<p>
+Object Oriented Programming adalah paradigma pemrograman
+yang menggunakan objek sebagai dasar pengembangan program.
+Pendekatan ini membuat kode lebih modular,
+mudah dipelihara, dan mudah dikembangkan.
+</p>
+
+</section>
+
+<section id="konsep">
+
+<h2>2 Konsep Dasar OOP</h2>
+
+<ul>
+<li>Class</li>
+<li>Object</li>
+<li>Encapsulation</li>
+<li>Inheritance</li>
+<li>Polymorphism</li>
+</ul>
+
+</section>
+
+<section id="car">
+
+<h2>3 Class Car</h2>
+
+<pre id="code1">
+class Car {
+  String? model;
+  String? color;
+
+  void start(){
+    print('Car started!');
+  }
+}
+
+void main(){
+  Car myCar = Car();
+  myCar.model = "Toyota";
+  myCar.start();
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code1')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="object">
+
+<h2>4 Object Instantiation</h2>
+
+<pre id="code2">
+class Car {
+  String? brand;
+}
+
+void main(){
+  Car myCar = Car();
+  myCar.brand = "Toyota";
+  print(myCar.brand);
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code2')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="constructor">
+
+<h2>5 Constructor</h2>
+
+<pre id="code3">
+class Car {
+  String brand;
+  String color;
+
+  Car(this.brand,this.color);
+}
+
+void main(){
+  Car c = Car("Toyota","Red");
+  print(c.brand);
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code3')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="mahasiswa">
+
+<h2>6 Practice Mahasiswa</h2>
+
+<pre id="code4">
+class Mahasiswa {
+  String nama;
+  String nim;
+  double ipk;
+
+  Mahasiswa(this.nama,this.nim,this.ipk);
+
+  void tampil(){
+    print("Nama: $nama");
+    print("NIM: $nim");
+    print("IPK: $ipk");
+  }
+}
+
+void main(){
+  Mahasiswa m = Mahasiswa("Dandi","221410115",3.8);
+  m.tampil();
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code4')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="encapsulation">
+
+<h2>7 Encapsulation</h2>
+
+<pre id="code5">
+class Person {
+  String _name;
+
+  Person(this._name);
+
+  String getName(){
+    return _name;
+  }
+}
+
+void main(){
+  Person p = Person("Dandi");
+  print(p.getName());
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code5')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="this">
+
+<h2>8 This Keyword</h2>
+
+<pre id="code6">
+class Mahasiswa {
+  String nama;
+  int umur;
+
+  Mahasiswa(this.nama,this.umur);
+}
+
+void main(){
+  Mahasiswa m = Mahasiswa("Dandi",20);
+  print(m.nama);
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code6')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="product">
+
+<h2>9 Product Class</h2>
+
+<pre id="code7">
+class Product {
+  String name;
+  double price;
+
+  Product(this.name,this.price);
+
+  void show(){
+    print("Product: $name");
+    print("Price: $price");
+  }
+}
+
+void main(){
+  Product p = Product("Laptop",12000000);
+  p.show();
+}
+</pre>
+
+<div class="btn-group">
+<button onclick="runCode('code7')">Run di DartPad 🚀</button>
+</div>
+
+</section>
+
+<section id="kesimpulan">
+
+<h2>10 Kesimpulan</h2>
+
+<p>
+Dengan menggunakan konsep OOP seperti class, object,
+constructor dan encapsulation, program menjadi
+lebih terstruktur dan mudah dikembangkan.
+</p>
+
+</section>
+
+</main>
+
+</div>
+
+<footer>
+
+Galaxy OOP Journal • Informatika
+
+</footer>
+
+<script>
+
+function runCode(id){
+
+let code=document.getElementById(id).innerText
+
+let encoded=encodeURIComponent(code)
+
+window.open("https://dartpad.dev/?code="+encoded)
+
+}
+
+</script>
+
+</body>
+</html>
